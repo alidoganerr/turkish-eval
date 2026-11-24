@@ -59,7 +59,7 @@ class TurkishText(unittest.TestCase):
         self.assertEqual(te.tr_upper("i\u0307stanbul"), "İSTANBUL")
         self.assertEqual(te.tr_lower("\u0130Z\u0130R"), "izir")
 
-    def test_crlf_is_normalised(self):
+    def test_crlf_normalized(self):
         self.assertEqual(te.normalize("a\r\nb\rc"), "a\nb\nc")
 
 
@@ -67,7 +67,7 @@ class Checks(unittest.TestCase):
     def check(self, kind, value, response):
         return te.run_check({"kind": kind, "value": value}, response)
 
-    def test_contains_uses_apostrophe_normalisation(self):
+    def test_apostrophe_normalized(self):
         self.assertTrue(self.check("contains", "Kars'ta", "Kars’ta"))
         self.assertFalse(self.check("contains", "Kars'ta", "Karsta"))
 

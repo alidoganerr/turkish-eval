@@ -2,13 +2,12 @@
 
 54 Turkish prompts for testing language models, plus a script that validates the set and grades answers by rule.
 
-Models that write decent Turkish still trip on the same small things: `kalplar` instead of `kalpler`, `ISTANBUL` with a dotless I, `bir bin`, `Evde ki`, a `mi` glued to the verb. General benchmarks rarely look at these, so most of this set is about them. There are also some short factual questions, word problems, instruction-following tasks, translation and register (formal vs. casual).
+Even fluent Turkish output often gets small things wrong: `kalplar` instead of `kalpler`, `ISTANBUL` with a dotless I, `bir bin`, `Evde ki`, a `mi` glued to the verb. Most of this set tests exactly those. There are also some short factual questions, word problems, instruction-following tasks, translation and register (formal vs. casual).
 
 51 of the prompts have automatic checks. The other three (two idioms and one about negation) need someone to read the answer.
 
-## Running it
+## Quick start
 
-Python 3.9+, nothing else.
 
 ```
 python3 turkish_eval.py check prompts.jsonl
