@@ -1,5 +1,7 @@
 # turkish-eval
 
+[![test](https://github.com/alidoganerr/turkish-eval/actions/workflows/test.yml/badge.svg)](https://github.com/alidoganerr/turkish-eval/actions/workflows/test.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 54 Turkish prompts for testing language models, plus a script that validates the set and grades answers by rule.
 
 Even fluent Turkish output often gets small things wrong: `kalplar` instead of `kalpler`, `ISTANBUL` with a dotless I, `bir bin`, `Evde ki`, a `mi` glued to the verb. Most of this set tests exactly those. There are also some short factual questions, word problems, instruction-following tasks, translation and register (formal vs. casual).
@@ -7,7 +9,6 @@ Even fluent Turkish output often gets small things wrong: `kalplar` instead of `
 51 of the prompts have automatic checks. The other three (two idioms and one about negation) need someone to read the answer.
 
 ## Quick start
-
 
 ```
 python3 turkish_eval.py check prompts.jsonl
