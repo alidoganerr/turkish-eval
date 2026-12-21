@@ -51,6 +51,20 @@ class TurkishText(unittest.TestCase):
         self.assertEqual(te.count_sentences("Ne oldu?!"), 1)
         self.assertEqual(te.count_sentences(""), 0)
 
+    def test_sentence_abbreviations(self):
+        self.assertEqual(te.count_sentences("19. yüzyılda kuruldu. Hâlâ açık."), 2)
+        self.assertEqual(te.count_sentences("Kalem, defter vb. şeyler aldık."), 1)
+        self.assertEqual(te.count_sentences("Kalem, defter vb. Sonra eve döndük."), 2)
+        self.assertEqual(te.count_sentences("Dr. Ayşe Kaya ve Prof. Dr. Ali Er geldi."), 1)
+        self.assertEqual(te.count_sentences("Örn. İzmir'de de var. Bkz. Ek 2."), 2)
+        self.assertEqual(te.count_sentences("Atatürk Cad. No. 5'te oturuyor."), 1)
+        self.assertEqual(te.count_sentences("Yaşım 25. Ankara'da yaşıyorum."), 2)
+        self.assertEqual(te.count_sentences("Bu kadar vs."), 1)
+        # also ordinary words
+        self.assertEqual(te.count_sentences("Anahtarı kilide sok. Sonra çevir."), 2)
+        self.assertEqual(te.count_sentences("Bunu gör. Sonra karar ver."), 2)
+        self.assertEqual(te.count_sentences("Hepsi 5 sn. Sonra durdu."), 2)
+
     def test_words(self):
         self.assertEqual(te.count_words("bir iki  üç\nüç"), 4)
 

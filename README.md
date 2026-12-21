@@ -2,11 +2,11 @@
 
 [![test](https://github.com/alidoganerr/turkish-eval/actions/workflows/test.yml/badge.svg)](https://github.com/alidoganerr/turkish-eval/actions/workflows/test.yml) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-66 Turkish prompts for testing language models, plus a script that validates the set and grades answers by rule.
+67 Turkish prompts for testing language models, plus a script that validates the set and grades answers by rule.
 
-Even fluent Turkish output often gets small things wrong: `kalplar` instead of `kalpler`, `ISTANBUL` with a dotless I, `bir bin`, `Evde ki`, a `mi` glued to the verb. 28 of the 66 prompts test exactly those. There are also some short factual questions, word problems, instruction-following tasks, translation and register (formal vs. casual).
+Even fluent Turkish output often gets small things wrong: `kalplar` instead of `kalpler`, `ISTANBUL` with a dotless I, `bir bin`, `Evde ki`, a `mi` glued to the verb. 28 of the 67 prompts test exactly those. There are also some short factual questions, word problems, instruction-following tasks, translation and register (formal vs. casual).
 
-63 of the prompts have automatic checks. The other three (two idioms and one about negation) need someone to read the answer.
+64 of the prompts have automatic checks. The other three (two idioms and one about negation) need someone to read the answer.
 
 ## Quick start
 
@@ -56,9 +56,9 @@ Responses are compared in NFC, and curly apostrophes count as `'`.
 
 ## Where it falls short
 
-The automatic checks are plain string and pattern matching. An answer that contains `kalpler` passes that check even if the rest is wrong, and a correct answer worded unexpectedly can fail a `contains`. Look at the failures before believing the number. They're good for catching the typical mistakes and for making runs repeatable, not for ranking models; 66 prompts is far too few for that.
+The automatic checks are plain string and pattern matching. An answer that contains `kalpler` passes that check even if the rest is wrong, and a correct answer worded unexpectedly can fail a `contains`. Look at the failures before believing the number. They're good for catching the typical mistakes and for making runs repeatable, not for ranking models; 67 prompts is far too few for that.
 
-The sentence counter is rough. It knows that `15.00` isn't the end of a sentence but it doesn't know abbreviations like `vb.`.
+The sentence counter is rough. It knows that the dot in `15.00`, in an ordinal like `19. yüzyıl` and in common abbreviations like `Dr.`, `örn.` or `vb.` usually doesn't end a sentence. After `Dr.`, `Prof.`, `örn.`, `bkz.` and a few others it never does. It doesn't know initials (`M. Kemal`), and an ordinal before a capital (`2. Dünya Savaşı`) still counts as a sentence end.
 
 The numeric, date and alphabet-order answers are computed in code, and the tests recompute them a second way. The references also go through their own checks, which is a cheap way to catch a wrong one.
 

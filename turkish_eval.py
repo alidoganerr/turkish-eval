@@ -45,11 +45,41 @@ def normalize(text):
     return text.translate(_APOSTROPHES)
 
 
+# Abbreviations that come before a name, a number or an example and aren't
+# words of their own, so their dot never ends a sentence.
+_NEVER_FINAL = {"dr", "prof", "doç", "yrd", "öğr", "uzm", "müh", "örn", "bkz", "krş", "cad", "hz"}
+# These can close a sentence ("kalem, defter vb.") or are also ordinary words
+# ("kilide sok."), so they only don't when a lowercase word or a number follows.
+_MAYBE_FINAL = {"vb", "vs", "ltd", "şti", "no", "sok", "mah", "apt", "sn", "av", "gör"}
+
+
+def _ends_sentence(before, after):
+    word = re.search(r"(\w+)$", before)
+    if not word:
+        return True
+    word = tr_lower(word.group(1))
+    if word in _NEVER_FINAL:
+        return False
+    nxt = after.lstrip()[:1]
+    if word in _MAYBE_FINAL:
+        return not (nxt.islower() or nxt.isdigit())
+    # a number: "19. yüzyıl" vs "Yaşım 25."
+    return not (word.isdigit() and nxt.islower())
+
+
 def count_sentences(text):
-    # Rough. Skips the dot in 15.00 or 3,5 but not in abbreviations like "vb."
+    # Rough. Knows 15.00 and 3,5, ordinals like 19. yüzyıl and the common
+    # abbreviations above, but not initials such as "M. Kemal".
+    text = unicodedata.normalize("NFC", text)
     text = re.sub(r"(?<=\d)[.,](?=\d)", "", text.strip())
-    parts = re.split(r"[.!?…]+(?:\s+|$)", text)
-    return len([p for p in parts if p.strip()])
+    count = start = 0
+    for m in re.finditer(r"[.!?…]+(?=\s|$)", text):
+        if m.group() == "." and not _ends_sentence(text[:m.start()], text[m.end():]):
+            continue
+        if text[start:m.start()].strip():
+            count += 1
+        start = m.end()
+    return count + bool(text[start:].strip())
 
 
 def count_words(text):
